@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-21",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "CONTACT_TO": "mcvnick@gmail.com",
+    "CONTACT_FROM": "portfolio@nicholasmcqueen.com"
+  }
+  // Optional Cloudflare Email Service. Leave this commented out until a sending
+  // domain is onboarded and mcvnick@gmail.com is a verified destination.
+  // After enabling, run `npx wrangler types` so Env includes EMAIL.
+  // "send_email": [
+  //   {
+  //     "name": "EMAIL",
+  //     "destination_address": "mcvnick@gmail.com",
+  //     "allowed_sender_addresses": ["portfolio@nicholasmcqueen.com"]
+  //   }
+  // ]
+}
